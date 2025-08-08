@@ -1,0 +1,8 @@
+services:
+  - name: titanicolipimic-app
+    type: web
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:py
+    

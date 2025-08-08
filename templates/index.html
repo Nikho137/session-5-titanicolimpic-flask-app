@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Olympic Surviver App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Titanic Olympic Surviver App</h2>
+        <form action="/predict" method="POST">
+            <label>Sex: </label>
+            <select name="sex">
+                <option value = "male">Male</option>
+                <option value = "female">Female</option>
+            </select><br><br>
+            <label>Fare: </label>
+            <input type="text" name="fare" placeholder="Enter fare"><br><br>
+            <input type="submit" value="Predict">
+        </form>
+        {% if prediction is not none %}
+            <h3>Prediction: {{ prediction }}</h3>
+        {% endif %}
+</body>                   
+</html>
